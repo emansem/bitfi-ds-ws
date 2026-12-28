@@ -1,0 +1,29 @@
+name: ds-ws
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  ws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install ws --no-audit --no-fund
+      - name: ws-flood
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 3
+          TARGET: 1500
+          JOINS: 6
+          REFRESH: 3
+          HOLD: 10
+          HOLDJ: 8
+          DUR: 1500
+        run: node ws.js
