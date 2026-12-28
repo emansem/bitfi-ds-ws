@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2]
+        shard: [0,1,2,3,4,5,6,7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,9 +19,9 @@ jobs:
       - name: ws-flood
         env:
           SHARD: ${{ matrix.shard }}
-          SHARDS: 3
-          TARGET: 1500
-          JOINS: 6
+          SHARDS: 8
+          TARGET: 2500
+          JOINS: 8
           REFRESH: 3
           HOLD: 10
           HOLDJ: 8
